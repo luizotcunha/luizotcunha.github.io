@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luiz Otavio Cunha Moraes</title>
+<meta name="description" content="Desenvolvedor full stack sênior. Java, Spring Boot e Angular, com microserviços e microfrontends.">
+<link rel="canonical" href="https://luizotcunha.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Luiz Otavio Cunha Moraes">
+<meta property="og:description" content="Desenvolvedor full stack sênior: Java, Spring Boot e Angular.">
+<meta property="og:url" content="https://luizotcunha.github.io/">
+<meta property="og:image" content="https://luizotcunha.github.io/foto.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16h32' stroke='%23e6261f' stroke-width='8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff' stroke='%23111' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root { color-scheme: light dark;
+  --bg: light-dark(#fff, #0e1116); --ink: light-dark(#111, #f2f4f7); --soft: light-dark(#555b63, #a9b1bb);
+  --rule: light-dark(#d9dce0, #2c333c); --red: light-dark(#e6261f, #ff5a50); --blue: light-dark(#0a5cff, #5b94ff); --amber: #ffb400; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 Figtree, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+html:not([lang=en]) .en, html[lang=en] .pt { display: none; }
+.band { padding: clamp(36px, 5vw, 72px) max(5vw, 18px); }
+.in { max-width: 1180px; margin: 0 auto; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:hover { text-decoration-color: var(--red); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(27px, 3.4vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -.01em; margin-bottom: 28px; }
+h3 { font-size: 20px; line-height: 1.25; font-weight: 800; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; padding: 10px max(5vw, 18px); }
+nav a { padding: 10px 0; font-weight: 600; text-decoration: none; }
+nav button { margin-left: auto; min-height: 44px; padding: 0 16px; font: inherit; font-weight: 600; color: inherit; background: none; border: 2px solid var(--ink); border-radius: 22px; cursor: pointer; }
+.hero { padding-top: clamp(20px, 3vw, 40px); padding-bottom: 20px; }
+.quem { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: center; }
+.quem img { width: clamp(120px, 17vw, 200px); height: auto; aspect-ratio: 1; border-radius: 50%; display: block; }
+.quem p { font-size: clamp(17px, 1.7vw, 20px); max-width: 60ch; margin-top: 16px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.acoes a { min-height: 46px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 23px; border: 2px solid var(--ink); font-weight: 600; text-decoration: none; }
+.acoes a:first-child { background: var(--ink); color: var(--bg); }
+svg { display: block; width: 100%; height: auto; margin-top: 28px; }
+svg path { fill: none; stroke-width: 16; stroke-linejoin: round; stroke-linecap: round; }
+svg .r { stroke: var(--red); } svg .b { stroke: var(--blue); } svg .a { stroke: var(--amber); }
+svg rect { fill: var(--bg); stroke: var(--ink); stroke-width: 6; }
+svg text { fill: var(--ink); font-size: 21px; font-weight: 800; }
+svg .s { fill: var(--soft); font-size: 17px; font-weight: 400; }
+.vert { display: none; max-width: 400px; }
+.job { display: grid; grid-template-columns: 210px 1fr; gap: 6px 32px; padding: 24px 0; border-top: 1px solid var(--rule); }
+.job time, .soft { color: var(--soft); }
+.job p { max-width: 68ch; margin-top: 6px; }
+.tec { color: var(--soft); font-size: 15px; }
+.linhas { display: flex; gap: 6px; margin-top: 10px; }
+.linhas i { width: 34px; height: 8px; border-radius: 4px; }
+i.r { background: var(--red); } i.b { background: var(--blue); } i.a { background: var(--amber); }
+.proj { background: light-dark(#0a5cff, #0b3fae); color: #fff; }
+.proj ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; }
+.proj li { border-top: 4px solid #fff; padding-top: 16px; }
+.proj p { margin: 8px 0 12px; max-width: 56ch; }
+.proj li a { font-weight: 600; margin-right: 20px; display: inline-block; padding: 6px 0; }
+.proj a:hover { text-decoration-color: var(--amber); } .proj :focus-visible { outline-color: #fff; }
+.duo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px 72px; }
+dl > div { padding: 14px 0; border-top: 1px solid var(--rule); }
+dt { font-weight: 800; }
+.lista { list-style: none; padding: 0; }
+.lista li { padding: 12px 0; border-top: 1px solid var(--rule); }
+.lista b { display: block; }
+.duo h2:not(:first-child) { margin-top: 48px; }
+footer { background: var(--amber); color: #111; }
+footer h2 { margin-bottom: 16px; }
+footer p { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 19px; font-weight: 600; }
+footer a { padding: 8px 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  nav { font-size: 15px; column-gap: 14px; } nav button { padding: 0 12px; }
+  .horiz { display: none; } .vert { display: block; }
+  .job, .duo, .proj ul { grid-template-columns: minmax(0, 1fr); }
+  .quem { grid-template-columns: minmax(0, 1fr); } .quem img { order: -1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { nav, .acoes { display: none; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#experiencia"><span class="pt">Experiência</span><span class="en" lang="en">Experience</span></a>
+  <a href="#projetos"><span class="pt">Projetos</span><span class="en" lang="en">Projects</span></a>
+  <a href="#contato"><span class="pt">Contato</span><span class="en" lang="en">Contact</span></a>
+  <button id="idioma" type="button" hidden><span class="pt" lang="en">English</span><span class="en" lang="pt-BR">Português</span></button>
+</nav>
+<main>
+<section class="band hero"><div class="in">
+  <div class="quem">
+    <div>
+      <h1>Luiz Otavio Cunha Moraes</h1>
+      <p class="pt">Desenvolvedor full stack sênior na GFT Technologies. Trabalho com Java, Spring Boot e Angular em sistemas distribuídos, com microserviços e microfrontends, e tenho experiência em liderança técnica e no setor de seguros.</p>
+      <p class="en" lang="en">Senior full stack developer at GFT Technologies. I work with Java, Spring Boot and Angular on distributed systems, with microservices and microfrontends, and have experience in technical leadership and the insurance sector.</p>
+      <div class="acoes">
+        <a class="pt" href="/luizotcunha/Luiz_Otavio_Cunha_Moraes-2.pdf">Currículo em PDF</a>
+        <a class="en" lang="en" href="/luizotcunha/Luiz_Otavio_Cunha_Moraes-2-ingles.pdf" style="background:var(--ink);color:var(--bg)">Résumé (PDF)</a>
+        <a href="https://www.linkedin.com/in/oluizcunha/">LinkedIn</a>
+        <a href="https://github.com/luizotcunha">GitHub</a>
+      </div>
+    </div>
+    <img src="foto.jpg" width="460" height="460" alt="Luiz Otavio Cunha Moraes">
+  </div>
+
+  <svg class="horiz" viewBox="74 50 1126 256" role="img" aria-label="Carreira em forma de mapa de metrô / Career as a metro map: ConecSoft 2017, POLITEC 2019, GIGANTI 2021, Capgemini 2021, SIS Innov-Tech 2022, GFT 2024">
+    <path class="a" d="M90 100H396L480 184H520"/>
+    <path class="b" d="M310 216H380L454 290H586L660 216H956.6L1046.6 126H1185"/>
+    <path class="r" d="M310 200H950L1040 110H1185"/>
+    <rect x="77" y="87" width="26" height="26" rx="13"/><rect x="297" y="187" width="26" height="42" rx="13"/>
+    <rect x="507" y="171" width="26" height="42" rx="13"/><rect x="707" y="187" width="26" height="42" rx="13"/>
+    <rect x="897" y="187" width="26" height="42" rx="13"/><rect x="1097" y="97" width="26" height="42" rx="13"/>
+    <text x="130" y="78">C# <tspan class="s">/ .NET</tspan></text>
+    <text x="280" y="203" text-anchor="end">Front-end</text><text x="280" y="229" text-anchor="end">Java</text>
+    <text x="77" y="146">ConecSoft</text><text class="s" x="77" y="169">2017</text>
+    <text x="297" y="150">POLITEC</text><text class="s" x="297" y="173">2019</text>
+    <text x="507" y="134">GIGANTI</text><text class="s" x="507" y="157">2021</text>
+    <text x="707" y="150">Capgemini</text><text class="s" x="707" y="173">2021</text>
+    <text x="897" y="258">SIS Innov-Tech</text><text class="s" x="897" y="281">2022</text>
+    <text x="1090" y="172">GFT</text><text class="s pt" x="1090" y="195">2024 até hoje</text><text class="s en" x="1090" y="195">2024 to now</text>
+  </svg>
+  <svg class="vert" viewBox="0 0 360 520" role="img" aria-label="Carreira em forma de mapa de metrô / Career as a metro map: ConecSoft 2017, POLITEC 2019, GIGANTI 2021, Capgemini 2021, SIS Innov-Tech 2022, GFT 2024">
+    <path class="a" d="M40 30V126L104 190V210"/>
+    <path class="b" d="M136 120V145L180 189V231L136 275V505"/>
+    <path class="r" d="M120 120V505"/>
+    <rect x="27" y="17" width="26" height="26" rx="13"/><rect x="107" y="107" width="42" height="26" rx="13"/>
+    <rect x="91" y="197" width="42" height="26" rx="13"/><rect x="107" y="287" width="42" height="26" rx="13"/>
+    <rect x="107" y="377" width="42" height="26" rx="13"/><rect x="107" y="467" width="42" height="26" rx="13"/>
+    <text x="70" y="30">ConecSoft</text><text class="s" x="70" y="51">2017, C# / .NET</text>
+    <text x="205" y="120">POLITEC</text><text class="s" x="205" y="141">2019</text>
+    <text x="205" y="210">GIGANTI</text><text class="s" x="205" y="231">2021</text>
+    <text x="205" y="300">Capgemini</text><text class="s" x="205" y="321">2021</text>
+    <text x="205" y="390">SIS Innov-Tech</text><text class="s" x="205" y="411">2022</text>
+    <text x="205" y="480">GFT</text><text class="s pt" x="205" y="501">2024 até hoje</text><text class="s en" x="205" y="501">2024 to now</text>
+    <text class="s" x="98" y="440" text-anchor="end">Front-end</text><text class="s" x="160" y="446">Java</text>
+  </svg>
+</div></section>
+
+<section class="band" id="experiencia"><div class="in">
+  <h2><span class="pt">Experiência</span><span class="en" lang="en">Experience</span></h2>
+  <article class="job">
+    <div><time><span class="pt">07/2024 – atual</span><span class="en" lang="en">07/2024 – present</span></time><div class="linhas" aria-hidden="true"><i class="r"></i><i class="b"></i></div></div>
+    <div><h3>GFT Technologies</h3><span class="soft"><span class="pt">Desenvolvedor full stack sênior</span><span class="en" lang="en">Senior full stack developer</span>, Curitiba, PR</span>
+      <p class="pt">Aplicações web complexas com microfrontends (Module Federation) e microserviços. Modernização de sistemas, otimização de performance e liderança técnica em squads ágeis.</p><p class="en" lang="en">Complex web applications with microfrontends (Module Federation) and microservices. System modernization, performance optimization and technical leadership in agile squads.</p><p class="tec">Angular, Java, Spring Boot, TypeScript, Azure DevOps, Docker, Maven</p></div>
+  </article>
+  <article class="job">
+    <div><time>07/2023 – 07/2024</time><div class="linhas" aria-hidden="true"><i class="r"></i><i class="b"></i></div></div>
+    <div><h3>SIS Innov-Tech</h3><span class="soft"><span class="pt">Desenvolvedor full stack sênior</span><span class="en" lang="en">Senior full stack developer</span>, São Paulo, SP</span>
+      <p class="pt">Liderança técnica no desenvolvimento de portal interno e painéis de performance, com foco em segurança de dados e alta disponibilidade.</p><p class="en" lang="en">Technical leadership in the development of an internal portal and performance dashboards, focused on data security and high availability.</p><p class="tec">Java, Spring Boot, Angular, SQL Server, CI/CD</p></div>
+  </article>
+  <article class="job">
+    <div><time>03/2022 – 08/2023</time><div class="linhas" aria-hidden="true"><i class="r"></i><i class="b"></i></div></div>
+    <div><h3>SIS Innov-Tech</h3><span class="soft"><span class="pt">Desenvolvedor full stack pleno</span><span class="en" lang="en">Mid-level full stack developer</span>, São Paulo, SP</span>
+      <p class="pt">Desenvolvimento e manutenção de módulos para sistemas de seguros, com foco em escalabilidade e integração entre microserviços.</p><p class="en" lang="en">Development and maintenance of insurance system modules, focused on scalability and integration between microservices.</p><p class="tec">Java, Spring Boot, Angular, REST APIs, Git</p></div>
+  </article>
+  <article class="job">
+    <div><time>06/2021 – 03/2022</time><div class="linhas" aria-hidden="true"><i class="r"></i><i class="b"></i></div></div>
+    <div><h3>Capgemini</h3><span class="soft"><span class="pt">Desenvolvedor full stack</span><span class="en" lang="en">Full stack developer</span>, Salvador, BA</span>
+      <p class="pt">Soluções customizadas para grandes clientes e integração com bases de dados legadas.</p><p class="en" lang="en">Custom solutions for large clients and integration with legacy databases.</p><p class="tec">Java, Spring, Angular, Oracle, PL/SQL</p></div>
+  </article>
+  <article class="job">
+    <div><time>01/2021 – 06/2021</time><div class="linhas" aria-hidden="true"><i class="r"></i><i class="a"></i></div></div>
+    <div><h3>GIGANTI</h3><span class="soft"><span class="pt">Desenvolvedor full stack pleno</span><span class="en" lang="en">Mid-level full stack developer</span>, São Paulo, SP</span>
+      <p class="pt">Evolução de uma plataforma de e-commerce e desenvolvimento de aplicativo móvel híbrido, com integração de gateways de pagamento.</p><p class="en" lang="en">Evolution of an e-commerce platform and development of a hybrid mobile app, with payment gateway integration.</p><p class="tec">C#, .NET Core, Angular, Ionic, SQL Server</p></div>
+  </article>
+  <article class="job">
+    <div><time>03/2020 – 02/2021</time><div class="linhas" aria-hidden="true"><i class="r"></i><i class="b"></i></div></div>
+    <div><h3>POLITEC</h3><span class="soft"><span class="pt">Desenvolvedor full stack e Scrum Master</span><span class="en" lang="en">Full stack developer and Scrum Master</span>, Cuiabá, MT</span>
+      <p class="pt">Desenvolvimento de sistemas de identificação técnica e gestão do fluxo de trabalho da equipe.</p><p class="en" lang="en">Development of technical identification systems and management of the team’s workflow.</p><p class="tec">React, Node.js, Java, Docker, PostgreSQL</p></div>
+  </article>
+  <article class="job">
+    <div><time>06/2019 – 03/2020</time><div class="linhas" aria-hidden="true"><i class="r"></i><i class="b"></i></div></div>
+    <div><h3>POLITEC</h3><span class="soft"><span class="pt">Estágio em desenvolvimento de software</span><span class="en" lang="en">Software development intern</span>, Cuiabá, MT</span>
+      <p class="pt">Sistemas internos para digitalização de processos periciais.</p><p class="en" lang="en">Internal systems to digitize forensic processes.</p><p class="tec">Java, JavaScript, HTML, CSS, SQL</p></div>
+  </article>
+  <article class="job">
+    <div><time>07/2017 – 06/2019</time><div class="linhas" aria-hidden="true"><i class="a"></i></div></div>
+    <div><h3>ConecSoft - Unicus</h3><span class="soft"><span class="pt">Estágio em desenvolvimento e testes automatizados</span><span class="en" lang="en">Development and automated testing intern</span>, Cuiabá, MT</span>
+      <p class="pt">Scripts de teste e validação de regras de negócio em sistemas ERP.</p><p class="en" lang="en">Test scripts and validation of business rules in ERP systems.</p><p class="tec">C#, SQL Server</p></div>
+  </article>
+</div></section>
+
+<section class="band proj" id="projetos"><div class="in">
+  <h2><span class="pt">Projetos pessoais</span><span class="en" lang="en">Personal projects</span></h2>
+  <ul>
+    <li><h3>Plano de Vida</h3>
+      <p class="pt">Controle financeiro pessoal para web e Android que funciona offline e sincroniza depois. Feito com Angular, Capacitor e Firebase.</p>
+      <p class="en" lang="en">Personal finance app for web and Android that works offline and syncs later. Built with Angular, Capacitor and Firebase.</p>
+      <a href="https://plano-de-vida-luizin.web.app"><span class="pt">Abrir o app</span><span class="en" lang="en">Open the app</span></a><a href="https://github.com/luizotcunha/plano-de-vida"><span class="pt">Código</span><span class="en" lang="en">Code</span></a></li>
+    <li><h3>BlockUnknownCalls</h3>
+      <p class="pt">App Android em Kotlin que bloqueia ou silencia chamadas de números fora da agenda, com lista de exceções e histórico.</p>
+      <p class="en" lang="en">Android app in Kotlin that blocks or mutes calls from numbers outside your contacts, with an allowlist and history.</p>
+      <a href="https://github.com/luizotcunha/BlockUnknown-Calls"><span class="pt">Código</span><span class="en" lang="en">Code</span></a></li>
+    <li><h3>YouTube Volume Scroll</h3>
+      <p class="pt">Extensão de navegador em TypeScript que ajusta o volume dos vídeos do YouTube com a roda do mouse.</p>
+      <p class="en" lang="en">Browser extension in TypeScript that adjusts YouTube video volume with the mouse wheel.</p>
+      <a href="https://github.com/luizotcunha/youtube-volume-scroll"><span class="pt">Código</span><span class="en" lang="en">Code</span></a></li>
+    <li><h3><span class="pt">Vagas em creches de Cuiabá</span><span class="en" lang="en">Daycare openings in Cuiabá</span></h3>
+      <p class="pt">Painel local em Python que reúne vagas e filas da rede municipal e mostra como cada fila mudou.</p>
+      <p class="en" lang="en">Local Python dashboard that gathers openings and waiting lists from the city’s public daycares and shows how each list has changed.</p>
+      <a href="https://github.com/luizotcunha/creche"><span class="pt">Código</span><span class="en" lang="en">Code</span></a></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="in duo">
+  <div>
+    <h2><span class="pt">Tecnologias</span><span class="en" lang="en">Technologies</span></h2>
+    <dl>
+      <div><dt>Back-end</dt><dd>Java (Spring Boot, Hibernate), Node.js, C#, .NET Core</dd></div>
+      <div><dt>Front-end</dt><dd>Angular, React, Ionic, TypeScript, JavaScript, RxJS, Sass</dd></div>
+      <div><dt><span class="pt">Dados</span><span class="en" lang="en">Data</span></dt><dd>SQL Server (T-SQL), Oracle (PL/SQL), PostgreSQL</dd></div>
+      <div><dt>DevOps</dt><dd>Docker, Azure DevOps, CI/CD, Linux, Maven</dd></div>
+      <div><dt><span class="pt">Práticas</span><span class="en" lang="en">Practices</span></dt><dd><span class="pt">Liderança técnica, Scrum, Kanban, engenharia de requisitos, segurança (OWASP)</span><span class="en" lang="en">Technical leadership, Scrum, Kanban, requirements engineering, security (OWASP)</span></dd></div>
+      <div><dt><span class="pt">Idiomas</span><span class="en" lang="en">Languages</span></dt><dd><span class="pt">Português nativo, inglês intermediário</span><span class="en" lang="en">Native Portuguese, intermediate English</span></dd></div>
+    </dl>
+  </div>
+  <div>
+    <h2><span class="pt">Formação</span><span class="en" lang="en">Education</span></h2>
+    <ul class="lista">
+      <li><b><span class="pt">Pós-graduação em Engenharia Front-End</span><span class="en" lang="en">Postgraduate in Front-End Engineering</span></b><span class="soft">FIAP, 2024–2025</span></li>
+      <li><b><span class="pt">Bacharelado em Ciência da Computação</span><span class="en" lang="en">B.S. in Computer Science</span></b><span class="soft">UFMT, 2017–2022</span></li>
+    </ul>
+    <h2><span class="pt">Cursos e certificados</span><span class="en" lang="en">Courses and certificates</span></h2>
+    <ul class="lista">
+      <li><b>Angular 14</b><span class="soft">Alura, 2023</span></li>
+      <li><b><span class="pt">Microsserviços na prática</span><span class="en" lang="en">Microservices in practice</span></b><span class="soft">Alura, 2023</span></li>
+      <li><b>OWASP Application Security Verification Standard (ASVS)</b><span class="soft">Alura, 2022</span></li>
+      <li><b><span class="pt">Kanban e Scrum</span><span class="en" lang="en">Kanban and Scrum</span></b><span class="soft">Alura, 2022</span></li>
+      <li><b>Angular Academy</b><span class="soft">Impacta, 2021</span></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer class="band" id="contato"><div class="in">
+  <h2><span class="pt">Contato</span><span class="en" lang="en">Contact</span></h2>
+  <p><a href="mailto:luizotcunha@gmail.com">luizotcunha@gmail.com</a><a href="https://www.linkedin.com/in/oluizcunha/">LinkedIn</a><a href="https://github.com/luizotcunha">GitHub</a></p>
+</div></footer>
+<script>
+{
+  const raiz = document.documentElement, botao = document.getElementById('idioma');
+  const usar = l => { raiz.lang = l === 'en' ? 'en' : 'pt-BR'; };
+  let salvo = null;
+  try { salvo = localStorage.getItem('idioma'); } catch {}
+  usar(salvo ?? (navigator.language.startsWith('pt') ? 'pt' : 'en'));
+  botao.hidden = false;
+  botao.onclick = () => {
+    const l = raiz.lang === 'en' ? 'pt' : 'en';
+    usar(l);
+    try { localStorage.setItem('idioma', l); } catch {}
+  };
+}
+</script>
+</body>
+</html>
