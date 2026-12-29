@@ -72,6 +72,13 @@ footer { background: var(--amber); color: #111; }
 footer h2 { margin-bottom: 16px; }
 footer p { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: 19px; font-weight: 600; }
 footer a { padding: 8px 0; overflow-wrap: anywhere; }
+#aviso { position: fixed; inset: auto 0 0 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: center; padding: 16px max(5vw, 18px); background: var(--bg); border-top: 4px solid var(--ink); }
+#aviso[hidden] { display: none; }
+#aviso p { flex: 0 1 62ch; font-size: 16px; }
+#aviso div { display: flex; gap: 12px; }
+#aviso button { min-height: 44px; padding: 0 20px; font: inherit; font-weight: 600; color: inherit; background: none; border: 2px solid var(--ink); border-radius: 22px; cursor: pointer; }
+footer button { padding: 8px 0; font: inherit; color: inherit; background: none; border: 0; text-decoration: underline 2px; text-underline-offset: 4px; cursor: pointer; }
+@media print { #aviso { display: none; } }
 @media (max-width: 760px) {
   nav { font-size: 15px; column-gap: 14px; } nav button { padding: 0 12px; }
   .horiz { display: none; } .vert { display: block; }
@@ -236,8 +243,17 @@ footer a { padding: 8px 0; overflow-wrap: anywhere; }
 </main>
 <footer class="band" id="contato"><div class="in">
   <h2><span class="pt">Contato</span><span class="en" lang="en">Contact</span></h2>
-  <p><a href="mailto:luizotcunha@gmail.com">luizotcunha@gmail.com</a><a href="https://www.linkedin.com/in/oluizcunha/">LinkedIn</a><a href="https://github.com/luizotcunha">GitHub</a></p>
+  <p><a href="mailto:luizotcunha@gmail.com">luizotcunha@gmail.com</a><a href="https://www.linkedin.com/in/oluizcunha/">LinkedIn</a><a href="https://github.com/luizotcunha">GitHub</a>
+    <button id="cookies" type="button"><span class="pt">Preferências de cookies</span><span class="en" lang="en">Cookie preferences</span></button></p>
 </div></footer>
+<section id="aviso" aria-label="Cookies" hidden>
+  <p class="pt">Posso usar cookies do Google Analytics para saber quantas pessoas visitam o site e em que links elas clicam?</p>
+  <p class="en" lang="en">May I use Google Analytics cookies to see how many people visit this site and which links they click?</p>
+  <div>
+    <button type="button" id="recusar"><span class="pt">Recusar</span><span class="en" lang="en">Decline</span></button>
+    <button type="button" id="aceitar"><span class="pt">Aceitar</span><span class="en" lang="en">Accept</span></button>
+  </div>
+</section>
 <script>
 {
   const raiz = document.documentElement, botao = document.getElementById('idioma');
@@ -251,6 +267,41 @@ footer a { padding: 8px 0; overflow-wrap: anywhere; }
     usar(l);
     try { localStorage.setItem('idioma', l); } catch {}
   };
+}
+// Google Tag Manager (contém o Google Analytics): só carrega depois do "Aceitar".
+{
+  const GTM = 'GTM-NZPTGCDV', aviso = document.getElementById('aviso');
+  let escolha = null, carregado = false;
+  try { escolha = localStorage.getItem('analytics'); } catch {}
+  const carregar = () => {
+    if (carregado) return;
+    carregado = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM;
+    document.head.append(s);
+  };
+  const apagarCookies = () => {
+    for (const c of document.cookie.split('; ')) {
+      const nome = c.split('=')[0];
+      if (nome.startsWith('_ga')) for (const d of ['', '; domain=' + location.hostname]) document.cookie = `${nome}=; max-age=0; path=/${d}`;
+    }
+  };
+  const escolher = valor => {
+    try { localStorage.setItem('analytics', valor); } catch {}
+    aviso.hidden = true;
+    if (valor === 'sim') return carregar();
+    if (!carregado) return;
+    location.reload(); // recarrega sem o Analytics, que recria os cookies ao sair
+  };
+  document.getElementById('aceitar').onclick = () => escolher('sim');
+  document.getElementById('recusar').onclick = () => escolher('nao');
+  document.getElementById('cookies').onclick = () => { aviso.hidden = false; document.getElementById('recusar').focus(); };
+  if (escolha === 'sim') carregar();
+  else if (escolha === 'nao') apagarCookies();
+  else aviso.hidden = false;
 }
 </script>
 </body>
